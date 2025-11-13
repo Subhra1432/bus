@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - BusBerry</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/search-results.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="window.location.href='../index.html'">
+                <i class="fas fa-bus"></i>
+                <span>BusBerry</span>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn-secondary" onclick="window.location.href='login.html'">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="search-results-container">
+        <div class="container">
+            <div class="search-summary">
+                <h2 id="routeSummary">Mumbai → Pune</h2>
+                <p id="dateSummary">Travel Date: 01 Dec 2024</p>
+                <button class="btn-modify-search" onclick="window.location.href='../index.html'">
+                    <i class="fas fa-edit"></i> Modify Search
+                </button>
+            </div>
+
+            <div class="results-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <h3>Filters</h3>
+                    
+                    <div class="filter-group">
+                        <h4>Bus Type</h4>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterAC" checked>
+                            <span>AC</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterNonAC">
+                            <span>Non-AC</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Seating</h4>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterSleeper">
+                            <span>Sleeper</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterSeater">
+                            <span>Seater</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <div class="price-range">
+                            <input type="range" id="priceRange" min="0" max="2000" value="2000">
+                            <div class="price-display">
+                                <span>₹0</span>
+                                <span id="maxPrice">₹2000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Departure Time</h4>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterMorning">
+                            <span>Morning (6 AM - 12 PM)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterAfternoon">
+                            <span>Afternoon (12 PM - 6 PM)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterEvening">
+                            <span>Evening (6 PM - 12 AM)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterNight">
+                            <span>Night (12 AM - 6 AM)</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Ratings</h4>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterRating4">
+                            <span><i class="fas fa-star"></i> 4+ Stars</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterRating3">
+                            <span><i class="fas fa-star"></i> 3+ Stars</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Special Features</h4>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterLadiesSeat">
+                            <span>Ladies Seat Available</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterSilent">
+                            <span>Silent Coach</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterEco">
+                            <span>Eco-Friendly</span>
+                        </label>
+                    </div>
+
+                    <button class="btn-clear-filters">Clear All Filters</button>
+                </aside>
+
+                <!-- Results -->
+                <main class="results-main">
+                    <div class="results-header">
+                        <p id="resultsCount">15 buses found</p>
+                        <div class="sort-options">
+                            <label>Sort by:</label>
+                            <select id="sortSelect">
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="duration-asc">Duration: Shortest</option>
+                                <option value="rating-desc">Rating: Highest</option>
+                                <option value="departure-asc">Departure: Earliest</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="buses-list" id="busesList">
+                        <!-- Buses will be loaded dynamically -->
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/search-results.js"></script>
+</body>
+</html>
+

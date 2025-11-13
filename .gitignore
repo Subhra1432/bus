@@ -1,0 +1,68 @@
+# Java
+*.class
+*.log
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+
+# Spring Boot
+application-local.properties
+application-prod.properties
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Node (if using)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build
+dist/
+build/
+out/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# MongoDB
+*.bson
+*.json.backup
+
+# Secrets
+secrets/
+*.pem
+*.key
+*.cert
+
